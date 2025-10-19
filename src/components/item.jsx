@@ -6,7 +6,8 @@ import useMessagesStore from '../store/messagesStore';
 
 const Item = ({msg}) => {
 
-  const {addNewMessage, messages} = useMessagesStore();
+  const editMessage = useMessagesStore((state) => state.editMessage);
+  const deleteMessage = useMessagesStore((state) => state.deleteMessage);
 
   const [open, setOpen] = useState(false);
   const [name, setName] = useState(msg.name);
@@ -28,6 +29,17 @@ const Item = ({msg}) => {
   const handleMessage = (e) => {
     setMessage(e.target.value);
   };
+
+  const handleEdit = () => {
+    const updatedDetails = {
+      ...msg,
+      name,
+      email,
+      message,
+    };
+    editMessage(msg.id, updatedDetails);
+    setOpen(false);
+  }
 
 // // Edit function to update user details
 //   const handleEdit = () => {
@@ -59,13 +71,13 @@ const Item = ({msg}) => {
           >
             Edit
           </button>
-          <button onClick={()=>props.deleteUser(props.details.id)} className='bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-slate-600'>
+          <button onClick={()=> deleteMessage(msg.id)} className='bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-slate-600'>
             Delete
           </button>
         </div>
       </div>
 
-      {/* <Dialog open={open} onClose={() => setOpen(false)} className="relative z-10">
+      <Dialog open={open} onClose={() => setOpen(false)} className="relative z-10">
         <DialogBackdrop className="fixed inset-0 bg-gray-500/75" />
 
         <div className="fixed inset-0 z-10 w-screen overflow-y-auto">
@@ -122,7 +134,7 @@ const Item = ({msg}) => {
             </DialogPanel>
           </div>
         </div>
-      </Dialog> */}
+      </Dialog>
     </div>
   );
 };

@@ -15,7 +15,21 @@ const useMessagesStore = create((set) => ({
     // Function to add a new message to the store
     ,addNewMessage: (newMessage) => set((state) => ({
         messages: [...state.messages, {...newMessage,id:uuidv4()}]
-    }))
+    })),
+
+    // Edit function to update a message in the store
+    editMessage: (msgId, newDetails) =>
+        set((state) => ({
+            messages: state.messages.map((msg) =>
+            msg.id === msgId ? { ...msg, ...newDetails } : msg
+          ),
+        })),
+
+    // Delete function to remove a message from the store
+    deleteMessage: (msgId) =>
+        set((state) => ({
+            messages: state.messages.filter((msg) => msg.id !== msgId)
+        }))
 
 }))
 
